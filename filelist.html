@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <input type="file" id="fileInput" multiple accept="image/*,.txt,.pdf" />
+    <ul id="fileList"></ul>
+    <div id="previews"></div>
+
+    <script>
+      const input = document.getElementById("fileInput");
+      const fileList = document.getElementById("fileList");
+      const previews = document.getElementById("previews");
+
+      input.addEventListener("change", () => {
+        // Clear previous list and previews
+        fileList.innerHTML = "";
+        previews.innerHTML = "";
+
+        // Loop through all selected files (FileList)
+        for (const file of input.files) {
+          // Show file info
+          const li = document.createElement("li");
+          li.textContent = `${file.name} - ${file.size} bytes - ${
+            file.type
+          } - Last Modified: ${new Date(file.lastModified)}`;
+          fileList.appendChild(li);
+
+          // Preview if image
+          if (file.type.startsWith("image/")) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              const img = document.createElement("img");
+              img.src = e.target.result;
+              img.width = 100;
+              img.style.margin = "5px";
+              previews.appendChild(img);
+            };
+            reader.readAsDataURL(file);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

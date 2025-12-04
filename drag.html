@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drag And Drop API</title>
+  </head>
+  <body>
+    <div
+      id="dragItem"
+      draggable="true"
+      style="width: 100px; padding: 10px; background: lightblue"
+    >
+      Drag me
+    </div>
+
+    <div
+      id="dropBox"
+      style="
+        width: 200px;
+        height: 200px;
+        border: 2px dashed #aaa;
+        margin-top: 20px;
+      "
+    >
+      Drop here
+    </div>
+
+    <script>
+      const item = document.getElementById("dragItem");
+      const box = document.getElementById("dropBox");
+
+      item.addEventListener("dragstart", function (e) {
+        e.dataTransfer.setData("text", e.target.id);
+      });
+
+      box.addEventListener("dragover", function (e) {
+        e.preventDefault();
+      });
+
+      box.addEventListener("drop", function (e) {
+        e.preventDefault();
+        const id = e.dataTransfer.getData("text");
+        const draggedItem = document.getElementById(id);
+        box.appendChild(draggedItem);
+      });
+    </script>
+  </body>
+</html>

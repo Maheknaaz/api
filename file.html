@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File handling</title>
+  </head>
+  <body>
+    <input type="file" id="fileInput" />
+
+    <p id="result"></p>
+    <p id="result1"></p>
+    <p id="result2"></p>
+    <p id="result3"></p>
+    <p id="content"></p>
+  </body>
+  <script>
+    const input = document.getElementById("fileInput");
+    const result = document.getElementById("result");
+    const result1 = document.getElementById("result1");
+    const result2 = document.getElementById("result2");
+    const result3 = document.getElementById("result3");
+    const content = document.getElementById("content");
+
+    input.addEventListener("change", async () => {
+  const file = input.files[0];
+
+  if (file) {
+    result.textContent = "You selected: " + file.name;
+    result1.textContent = "Size: " + file.size;
+    result2.textContent = "Type: " + file.type;
+    result3.textContent = "Last Modified: " + new Date(file.lastModified);
+
+    // Read file content as text
+    if(file.type === "text/plain") {
+      const text = await file.text();
+      content.textContent = "File content:\n" + text;
+    } else {
+      content.textContent = "Text content not available for this file type";
+    }
+  }
+});
+
+// input.addEventListener("change", async () => {
+//   const file = input.files[0];
+
+//   if (file) {
+//     result.textContent = "You selected: " + file.name;
+//     result1.textContent = "Size: " + file.size;
+//     result2.textContent = "Type: " + file.type;
+//     result3.textContent = "Last Modified: " + new Date(file.lastModified);
+
+//     // Read file content as binary
+//     const buffer = await file.arrayBuffer();
+//     content.textContent = "Binary data length: " + buffer.byteLength + " bytes";
+//   }
+// });
+
+  </script>
+</html>
